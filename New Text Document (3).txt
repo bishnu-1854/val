@@ -1,0 +1,45 @@
+let noClicks = 0;
+const noTexts = [
+    "Really? 😏",
+    "Think again! 💕",
+    "Are you sure? 🌹",
+    "I know you want to! 😘",
+    "Pretty please? 🥺"
+];
+
+function handleNo() {
+    noClicks++;
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    noBtn.textContent = noClicks > noTexts.length ? "Just kidding, click Yes!" : noTexts[noClicks % noTexts.length];
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = Math.random() * 200 + 'px';
+    noBtn.style.top = Math.random() * 100 + 'px';
+    yesBtn.style.transform = `scale(${1 + noClicks * 0.1})`;
+}
+
+function handleYes() {
+    document.getElementById('proposal').classList.add('hidden');
+    document.getElementById('gifts').classList.remove('hidden');
+}
+
+document.getElementById('startBtn').onclick = function() {
+    const name = document.getElementById('nameInput').value || 'beautiful';
+    document.querySelector('#greeting').classList.add('hidden');
+    document.getElementById('nameInput').classList.add('hidden');
+    document.getElementById('startBtn').classList.add('hidden');
+    document.getElementById('proposal').classList.remove('hidden');
+    document.getElementById('personalGreeting').textContent = `${name}, will you make me the happiest guy ever?`;
+    document.getElementById('loveLetter').value = document.getElementById('loveLetter').value.replace('[Her Name]', name);
+};
+
+function loadPhotos() {
+    const photo1 = document.getElementById('photo1').value;
+    const photo2 = document.getElementById('photo2').value;
+    const photo3 = document.getElementById('photo3').value;
+    const gallery = document.getElementById('photoGallery');
+    gallery.innerHTML = '';
+    if (photo1) gallery.innerHTML += `<img src="${photo1}" alt="Our memory">`;
+    if (photo2) gallery.innerHTML += `<img src="${photo2}" alt="Our memory">`;
+    if (photo3) gallery.innerHTML += `<img src="${photo3}" alt="Our memory">`;
+}

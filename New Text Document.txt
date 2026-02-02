@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 id="greeting">Enter your name, my love:</h1>
+        <input type="text" id="nameInput" placeholder="e.g., Vimugha" maxlength="20">
+        <button id="startBtn">Start 💖</button>
+        <div id="proposal" class="hidden">
+            <h2 id="personalGreeting"></h2>
+            <p>Will you be my Valentine this year? 🌹</p>
+            <div class="buttons">
+                <button id="yesBtn" onclick="handleYes()">Yes 😍</button>
+                <button id="noBtn" onclick="handleNo()">No 😢</button>
+            </div>
+        </div>
+        <div id="gifts" class="hidden">
+            <h2>Yay! Here's your gifts, my Valentine! 🎁</h2>
+            <div class="gift">
+                <h3>1. Love Letter</h3>
+                <textarea id="loveLetter" rows="6" cols="40">My dearest [Her Name],
+
+From the moment I met you, my world changed. You're my joy, my peace, and my everything. This Valentine's, I promise endless love, laughs, and adventures together. I love you more than words can say.
+
+Forever yours,
+[BISHNU AKA GANDU]</textarea>
+            </div>
+            <div class="gift">
+                <h3>2. Flowers for You 🌸</h3>
+                <div id="flowers" class="flowers"></div>
+            </div>
+            <div class="gift">
+                <h3>3. Our Photos Together 📸</h3>
+                <p>Add our photo URLs below (right-click image > Copy image address):</p>
+                <input type="url" id="photo1" placeholder="Photo 1 URL">
+                <input type="url" id="photo2" placeholder="Photo 2 URL (optional)">
+                <input type="url" id="photo3" placeholder="Photo 3 URL (optional)">
+                <div id="photoGallery"></div>
+                <button onclick="loadPhotos()">Show Our Memories 💕</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
